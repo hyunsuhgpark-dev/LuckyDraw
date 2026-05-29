@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>지그재그 마블 서바이벌</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main class="stage" aria-label="마블 레이스 캔버스">
+        <div id="canvas-wrap" class="canvas-wrap" role="img" aria-label="물리 시뮬레이션 영역"></div>
+
+        <div id="start-overlay" class="start-overlay" aria-hidden="true">
+          <p class="start-overlay__msg">참가자 준비 완료</p>
+          <button type="button" id="gameStartBtn" class="start-overlay__btn">GAME START</button>
+        </div>
+
+        <div id="freeze-overlay" class="freeze-overlay" aria-hidden="true">
+          <p class="freeze-overlay__text">과연 우승자는...?</p>
+        </div>
+
+        <section class="glass upload-panel" aria-label="CSV 업로드">
+          <p class="upload-panel__title">명단</p>
+          <button type="button" class="upload-panel__btn" id="csvBtn">CSV 업로드</button>
+          <input type="file" id="csvInput" accept=".csv,text/csv" />
+        </section>
+
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+        <div id="winner-overlay" class="winner-overlay" aria-hidden="true">
+          <div class="winner-card">
+            <p class="winner-card__eyebrow">🏆 &nbsp; W I N N E R</p>
+            <h2 class="winner-card__name" id="winner-name">—</h2>
+            <p class="winner-card__hint">클릭하여 닫기</p>
+          </div>
+        </div>
+
+        <aside class="glass leaderboard" aria-label="실시간 순위 상위 10명">
+          <div class="leaderboard__head">
+            <h2 class="leaderboard__title">TOP 10</h2>
+            <span class="leaderboard__badge">Live</span>
+          </div>
+          <ol class="leaderboard__list" id="top10">
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">1</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-cyan); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">2</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-magenta); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">3</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-amber); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">4</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-cyan); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">5</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-magenta); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">6</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-amber); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">7</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-cyan); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">8</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-magenta); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">9</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-amber); background: currentColor"></span>
+            </li>
+            <li class="leaderboard__item">
+              <span class="leaderboard__rank">10</span>
+              <span class="leaderboard__name leaderboard__placeholder">—</span>
+              <span class="leaderboard__dot" style="color: var(--neon-cyan); background: currentColor"></span>
+            </li>
+          </ol>
+        </aside>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
